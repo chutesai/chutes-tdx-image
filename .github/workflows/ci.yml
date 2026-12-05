@@ -1,5 +1,6 @@
-# The Go tests (the template's checks included). The image build needs chutesai/chutes-tdx-gate,
-# key-window inputs and a privileged Docker: it runs on a builder (BUILD.md, make repro), not here.
+# The Go tests (the template's checks included). The image build needs
+# chutesai/chutes-vm-endpoint-gate, key-window inputs and a privileged Docker: it runs on a builder
+# (BUILD.md, make repro), not here.
 # actions/checkout is pinned by commit: 11bd7190... is the tag v4.2.2 (git ls-remote
 # https://github.com/actions/checkout refs/tags/v4.2.2). v4 runs on Node 20: move to v5 or later
 # before GitHub removes Node 20 from its runners.

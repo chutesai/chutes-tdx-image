@@ -1,10 +1,15 @@
-# chutes-tdx-image
+# chutes-vm-endpoint-image
 
 An image template for Chutes' **bring-your-own Intel TDX VM endpoints**: an Ubuntu 24.04 guest that
 boots directly from one unified kernel image on a GCE `c3` TDX machine, fetches its app key through
 Chutes' key window from **your** key service, unlocks an encrypted and verified app partition, and
 serves through `tdx-gate`. It also holds the reference key service, the VM's key-fetch program, and
 Chutes' sample application used for testing. Build everything yourself (`BUILD.md`).
+
+The repository was named `chutesai/chutes-tdx-image`; GitHub redirects the old URL. The Go module
+path (`github.com/chutesai/chutes-tdx-image`) and the labels in the image and the key-release
+protocol (such as the default REPORTDATA tag `chutes-tdx-image-keyrelease-ref-v1`) keep that name:
+changing them would change the built image or the protocol.
 
 ## Licence
 
@@ -63,9 +68,10 @@ Every boot input that can run code before the key fetch is therefore either meas
    dm-crypt with the data key on `cryptsetup`'s standard input. No key is written to disk or logged.
 3. `chutes-unlock.service` mounts the plaintext app filesystem read-only at `/opt/app`.
 4. `app.service` runs the application from `/opt/app` on `127.0.0.1:9000`.
-5. `tdx-gate.service` (from `chutesai/chutes-tdx-gate` at a pinned commit) serves port 8080. Its
-   `/health` is 503 until the application answers: the first 2xx closes Chutes' key window. If the
-   gate fails, systemd restarts it with the same per-boot key (its file descriptor store).
+5. `tdx-gate.service` (from `chutesai/chutes-vm-endpoint-gate` at a pinned commit) serves port
+   8080. Its `/health` is 503 until the application answers: the first 2xx closes Chutes' key
+   window. If the gate fails, systemd restarts it with the same per-boot key (its file descriptor
+   store).
 
 ### The key window (reference protocol, `internal/keyrel`)
 

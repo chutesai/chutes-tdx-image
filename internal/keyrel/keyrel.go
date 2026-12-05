@@ -40,7 +40,7 @@ func ValidEndpointID(s string) bool { return endpointPattern.MatchString(s) }
 
 // CheckTag refuses an empty or long tag, a NUL byte, and any tag that starts with the gate's own:
 // no key-release REPORTDATA preimage may start with the gate's tag and its 0x00 separator
-// (domain separation, chutes-tdx-gate spec/SPEC.md §4.1).
+// (domain separation, chutes-vm-endpoint-gate spec/SPEC.md §4.1).
 func CheckTag(tag string) error {
 	if tag == "" || len(tag) > 128 {
 		return errors.New("keyrel: the tag must be 1..128 bytes")
