@@ -1,7 +1,7 @@
 // Package tsm makes TDX quotes through the kernel's configfs-tsm interface
 // (Documentation/ABI/testing/configfs-tsm-report), one at a time: mkdir; provider must be
 // tdx_guest; generation; inblob; outblob; generation again (the first plus one, else one retry,
-// then ErrBusy); rmdir. The same procedure as chutes-tdx-gate's pkg/attest.
+// then ErrBusy); rmdir. The same procedure as chutes-vm-endpoint-gate's pkg/attest.
 package tsm
 
 import (

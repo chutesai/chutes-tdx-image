@@ -1,9 +1,10 @@
-# Building chutes-tdx-image
+# Building chutes-vm-endpoint-image
 
 Requirements on the build host: Linux x86_64, Docker (the image build runs in a privileged
 container), `make`, `git`, any Go 1.21 or later (it downloads the pinned Go 1.27.4 once), network
 access to `proxy.golang.org`, `snapshot.debian.org` and `snapshot.ubuntu.com`, and a checkout of
-`chutesai/chutes-tdx-gate` (`GATE_REPO`, default `../chutes-tdx-gate`).
+`chutesai/chutes-vm-endpoint-gate` (`GATE_REPO`, default `../chutes-vm-endpoint-gate`; a checkout
+made under the repository's earlier name works with `GATE_REPO=../chutes-tdx-gate`).
 
 This builds the Ubuntu 26.04 template; the Ubuntu 24.04 template is on the `ubuntu-24.04` branch,
 with its own BUILD.md.
@@ -26,7 +27,7 @@ only and is never printed; `verify-app` pipes the derived data key to `cryptsetu
 ## 2. The image
 
 ```sh
-make image VARIANT=sample          # or probe, capture; GATE_REPO=... if not ../chutes-tdx-gate
+make image VARIANT=sample          # or probe, capture; GATE_REPO=... if not ../chutes-vm-endpoint-gate
 make verify-app VARIANT=sample     # the app partition opens as the guest opens it
 ```
 

@@ -1,4 +1,4 @@
-# chutes-tdx-image. Every target is documented in BUILD.md.
+# chutes-vm-endpoint-image. Every target is documented in BUILD.md.
 GOTOOLCHAIN := go1.27.4
 export GOTOOLCHAIN
 export GOFLAGS := -mod=vendor
@@ -10,9 +10,9 @@ KEYS ?= keys
 VARIANT ?= sample
 # Every timestamp of the image: 2026-11-15T00:00:00Z.
 SOURCE_DATE_EPOCH := 1794700800
-# The gate built into the image: chutesai/chutes-tdx-gate at this commit, whose binary must hash to
-# GATE_SHA256 (its reproducible build).
-GATE_REPO ?= ../chutes-tdx-gate
+# The gate built into the image: chutesai/chutes-vm-endpoint-gate at this commit, whose binary
+# must hash to GATE_SHA256 (its reproducible build).
+GATE_REPO ?= ../chutes-vm-endpoint-gate
 GATE_COMMIT := f95eefefd1c3d56a8027fc2e9ed8d9b7adf066f0
 GATE_SHA256 := d55cf7f312da84fb50e62d7ee3d77069ef37fedc6f1e73424e3dab0cbedd56f3
 TOOLS_IMAGE := chutes-tdx-image-tools:trixie-20261115-resolute
